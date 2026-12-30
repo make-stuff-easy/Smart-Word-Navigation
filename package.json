@@ -1,0 +1,60 @@
+{
+  "name": "smart-word-nav",
+  "displayName": "Smart Word Navigation",
+  "description": "Stops Ctrl+Left and Ctrl+Right at bracket boundaries instead of jumping past parentheses with adjacent punctuation.",
+  "version": "1.0.0",
+  "publisher": "make-stuff-easy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/make-stuff-easy/Smart-Word-Navigation.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "smartWordNav.cursorWordLeft",
+        "title": "Smart Cursor Word Left"
+      },
+      {
+        "command": "smartWordNav.cursorWordRight",
+        "title": "Smart Cursor Word Right"
+      },
+      {
+        "command": "smartWordNav.cursorWordLeftSelect",
+        "title": "Smart Cursor Word Left Select"
+      },
+      {
+        "command": "smartWordNav.cursorWordRightSelect",
+        "title": "Smart Cursor Word Right Select"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+left",
+        "command": "smartWordNav.cursorWordLeft",
+        "when": "editorTextFocus"
+      },
+      {
+        "key": "ctrl+right",
+        "command": "smartWordNav.cursorWordRight",
+        "when": "editorTextFocus"
+      },
+      {
+        "key": "ctrl+shift+left",
+        "command": "smartWordNav.cursorWordLeftSelect",
+        "when": "editorTextFocus"
+      },
+      {
+        "key": "ctrl+shift+right",
+        "command": "smartWordNav.cursorWordRightSelect",
+        "when": "editorTextFocus"
+      }
+    ]
+  }
+}
